@@ -1,0 +1,42 @@
+{
+  "name": "eraser",
+  "version": "0.1.0",
+  "productName": "eraser",
+  "description": "Simple file and folder eraser based on eraser.config",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "node build.js"
+  },
+  "devDependencies": {
+    "electron": "37.3.1",
+    "electron-builder": "26.8.1"
+  },
+  "build": {
+    "appId": "com.suppercent.eraser",
+    "productName": "eraser",
+    "asar": true,
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "eraser-${version}-portable.${ext}"
+    }
+  }
+}

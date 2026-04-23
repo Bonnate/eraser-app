@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eraser</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg1: #fff7ef;
+      --bg2: #f3e5d6;
+      --panel: rgba(255, 252, 247, 0.96);
+      --text: #1f1b18;
+      --accent: #be4300;
+      --ok: #027a48;
+      --warn: #b54708;
+      --error: #b42318;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Malgun Gothic", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 215, 186, 0.8), transparent 30%),
+        linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+      color: var(--text);
+    }
+
+    .panel {
+      width: 360px;
+      min-height: 180px;
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: 0 18px 48px rgba(66, 40, 22, 0.16);
+      padding: 26px 24px 22px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .message {
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.35;
+      padding: 4px 12px;
+      word-break: keep-all;
+    }
+
+    .message[data-state="success"] {
+      color: var(--ok);
+    }
+
+    .message[data-state="warning"] {
+      color: var(--warn);
+    }
+
+    .message[data-state="error"] {
+      color: var(--error);
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #d04b00 0%, #9e2a00 100%);
+      color: #fffaf5;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>eraser</h1>
+    <div class="message" data-role="message">삭제 중입니다...</div>
+    <button type="button" data-role="confirm" disabled>확인</button>
+  </main>
+  <script src="./renderer.js"></script>
+</body>
+</html>
