@@ -1,3 +1,5 @@
+> **eraser**: a portable Windows cleanup tool (Electron). Lists the paths in `eraser.config`, previews, then deletes them. Deletion is permanent, so check the preview.
+
 # eraser
 
 `eraser.config` 파일에 적어 둔 경로를 읽어서 파일 또는 폴더 내부 항목을 삭제하는 Windows용 Electron 앱입니다.  
